@@ -69,7 +69,7 @@ body{
     <!-- favicon图标 -->
     <link rel="shortcut icon" href="favicon.ico">
     
-    <!-- jQuery文件 (又拍云 CDN 高速加速) -->
+    <!-- jQuery文件 (多吉云 CDN 高速加速) -->
     <script src="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/jquery.min.js"></script>
     
     <!-- 播放器样式表文件 -->
@@ -78,10 +78,10 @@ body{
     <!-- 小屏幕样式修复 -->
     <link rel="stylesheet" type="text/css" href="css/small.css">
     
-    <!-- 滚动条美化样式文件 (又拍云 CDN 高速加速) -->
+    <!-- 滚动条美化样式文件 (多吉云 CDN 高速加速) -->
     <link rel="stylesheet" type="text/css" href="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/jquery.mCustomScrollbar.min.css">
     
-    <!-- layer弹窗插件样式文件 (又拍云 CDN 高速加速) -->
+    <!-- layer弹窗插件样式文件 (多吉云 CDN 高速加速) -->
     <link rel="stylesheet" href="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/layer.css" id="layuicss-skinlayercss">
 
     <!-- Anthropic Claude 沉静典雅设计系统与网易云功能扩展样式 -->
@@ -240,7 +240,7 @@ body{
     </div>
 </div>
 
-<!-- layer弹窗插件 (又拍云 CDN 高速加速) -->
+<!-- layer弹窗插件 (多吉云 CDN 高速加速) -->
 <script src="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/layer.js"></script>
 
 <!-- 播放器数据加载模块 -->
@@ -266,10 +266,10 @@ body{
 <!-- 网易云账号与 SQLite 云端数据持久化模块 -->
 <script src="js/cloud-vault.js?v=2.4.7"></script>
 
-<!-- 滚动条美化插件 (又拍云 CDN 高速加速) -->
+<!-- 滚动条美化插件 (多吉云 CDN 高速加速) -->
 <script src="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/jquery.mCustomScrollbar.concat.min.js"></script>
 
-<!-- 背景模糊化插件 (又拍云 CDN 高速加速) -->
+<!-- 背景模糊化插件 (多吉云 CDN 高速加速) -->
 <script src="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/background-blur.min.js"></script>
 
 </body>

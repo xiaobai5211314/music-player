@@ -16,7 +16,7 @@ error_reporting(0);
 @ini_set('display_errors', '0');
 @ini_set('log_errors', '1');
 
-// 1. 强制禁用 CDN 缓存，防止又拍云等 CDN 缓存动态接口响应
+// 1. 强制禁用 CDN 缓存，防止多吉云等 CDN 缓存动态接口响应
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, post-check=0, pre-check=0');
 header('Pragma: no-cache');
 header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
