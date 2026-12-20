@@ -954,7 +954,9 @@ function syncFooterSong(music) {
 // 4. 红心收藏系统 (存储至 localStorage 'mk_liked_songs')
 function getLikedSongs() {
     try {
-        return JSON.parse(localStorage.getItem('mk_liked_songs') || '[]');
+        var songs = JSON.parse(localStorage.getItem('mk_liked_songs') || '[]');
+        if (!Array.isArray(songs)) return [];
+        return songs.filter(function(item){ return item && typeof item.key === 'string'; });
     } catch(e) {
         return [];
     }
@@ -986,12 +988,6 @@ function toggleLikeCurrentMusic() {
     var idx = liked.findIndex(function(item){ return item.key === key; });
     if (idx >= 0) {
         liked.splice(idx, 1);
-        localStorage.setItem('mk_liked_songs', JSON.stringify(liked));
-        updateLikeBtnStatus(music);
-        showToast('已从我喜欢的音乐中移除');
-        if (window.CloudVault && typeof window.CloudVault.toggleFavorite === 'function') {
-            window.CloudVault.toggleFavorite(music);
-        }
     } else {
         liked.unshift({
             key: key,
@@ -1002,12 +998,17 @@ function toggleLikeCurrentMusic() {
             source: music.source,
             pic: music.pic
         });
+    }
+    try {
         localStorage.setItem('mk_liked_songs', JSON.stringify(liked));
-        updateLikeBtnStatus(music);
-        showToast('已收藏到我喜欢的音乐 ❤️');
-        if (window.CloudVault && typeof window.CloudVault.toggleFavorite === 'function') {
-            window.CloudVault.toggleFavorite(music);
-        }
+    } catch (e) {
+        showToast('收藏保存失败，请检查浏览器存储权限及可用空间');
+        return;
+    }
+    updateLikeBtnStatus(music);
+    showToast(idx >= 0 ? '已从我喜欢的音乐中移除' : '已收藏到我喜欢的音乐 ❤️');
+    if (window.CloudVault && typeof window.CloudVault.toggleFavorite === 'function') {
+        window.CloudVault.toggleFavorite(music);
     }
 }
 

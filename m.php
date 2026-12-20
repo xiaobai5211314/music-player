@@ -75,7 +75,7 @@ header("Expires: 0");
     <link rel="stylesheet" href="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/layer.css" id="layuicss-skinlayercss">
 
     <!-- Anthropic Claude 沉静典雅设计系统与网易云功能扩展样式 -->
-    <link rel="stylesheet" type="text/css" href="css/claude-player.css?v=2.4.7">
+    <link rel="stylesheet" type="text/css" href="css/claude-player.css?v=2.4.8">
     <style>
     /* 移动端顶栏与沉浸式毛玻璃系统 */
     :root {
@@ -139,6 +139,14 @@ header("Expires: 0");
         font-size: 11.5px;
         line-height: 1.2;
         transition: all 0.2s;
+    }
+    .mnav-brand, .mnav-pill { white-space: nowrap; }
+    @media (max-width: 360px) {
+        .leo-mnav-head { padding-left: 8px; padding-right: 8px; }
+        .mnav-actions { gap: 4px; }
+        .mnav-pill { padding: 4px 6px; }
+        .mnav-brand { gap: 3px; font-size: 13px; }
+        .mnav-actions .account-name { max-width: 5em; }
     }
     .mnav-pill:active {
         background: rgba(255, 255, 255, 0.2);
@@ -381,7 +389,7 @@ header("Expires: 0");
 <script src="js/functions.v2.js?v=2.5.3"></script>
 
 <!-- 播放器主体功能模块 (包含倍速持久化/时间进度条/红心收藏/快捷键) -->
-<script src="js/player.v2.js?v=2.5.3"></script>
+<script src="js/player.v2.js?v=2.5.4"></script>
 
 <!-- 网易云账号与 SQLite 云端数据持久化模块 -->
 <script src="js/cloud-vault.js?v=2.4.7"></script>

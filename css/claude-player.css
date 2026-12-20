@@ -1530,8 +1530,10 @@ body {
         box-sizing: border-box !important;
     }
     .footer-container {
-        display: flex !important;
-        flex-wrap: wrap !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-rows: 22px 44px;
+        grid-template-areas: "progress progress progress" "song controls tools";
         align-items: center !important;
         justify-content: space-between !important;
         padding: 4px 2px 2px !important;
@@ -1542,16 +1544,11 @@ body {
 
     /* 移动端顶层：贯穿式网易云紧凑时间进度条 */
     .footer-center {
-        order: -1 !important;
-        flex: 0 0 100% !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
+        display: contents !important;
     }
     .player-progress-bar-wrap {
+        grid-area: progress;
+        box-sizing: border-box;
         display: flex !important;
         width: 100% !important;
         align-items: center !important;
@@ -1586,8 +1583,8 @@ body {
 
     /* 移动端底层左侧：微缩歌曲卡片 + 红心 */
     .footer-left {
-        flex: 1 1 auto !important;
-        max-width: 48% !important;
+        grid-area: song;
+        max-width: none !important;
         min-width: 0 !important;
         gap: 7px !important;
     }
@@ -1627,10 +1624,11 @@ body {
 
     /* 移动端底层中间：主控制按钮 */
     .player-controls {
+        grid-area: controls;
         position: static !important;
         display: flex !important;
         align-items: center !important;
-        gap: 10px !important;
+        gap: 0 !important;
         margin: 0 !important;
     }
     .player-controls .btn-order,
@@ -1639,34 +1637,44 @@ body {
     }
     .player-controls .btn-prev,
     .player-controls .btn-next {
-        width: 22px !important;
-        height: 22px !important;
+        box-sizing: border-box;
+        width: 44px !important;
+        height: 44px !important;
+        padding: 12px !important;
+        background-clip: content-box;
+        background-origin: content-box;
         opacity: 0.9 !important;
     }
     .player-controls .btn-play {
-        width: 34px !important;
-        height: 34px !important;
+        width: 44px !important;
+        height: 44px !important;
         margin: 0 !important;
     }
 
     /* 移动端底层右侧：倍速胶囊 + 播放队列 */
     .footer-right {
-        flex: 0 0 auto !important;
+        grid-area: tools;
+        min-width: 0 !important;
         display: flex !important;
         align-items: center !important;
-        gap: 6px !important;
+        gap: 0 !important;
     }
     .footer-right .footer-vol-wrap,
     .footer-right .source-capsule-btn {
         display: none !important; /* 移动端物理音量键即可调节音量 */
     }
+    .btn-like, .btn-playlist-toggle, .speed-capsule-btn {
+        box-sizing: border-box;
+        flex-shrink: 0 !important;
+        min-width: 44px !important;
+        height: 44px !important;
+    }
     .speed-capsule-btn {
-        height: 24px !important;
         padding: 0 7px !important;
         font-size: 11px !important;
     }
     .speed-menu-dropdown {
-        bottom: 34px !important;
+        bottom: 50px !important;
         right: 0 !important;
         width: 100px !important;
     }
@@ -1682,6 +1690,34 @@ body {
         height: 18px !important;
     }
 }
+
+@media screen and (max-width: 900px) {
+    .header-tab-group .btn-box .btn {
+        width: auto !important;
+        white-space: nowrap;
+        padding: 0 8px !important;
+    }
+    .footer-quality-badge { display: none !important; }
+}
+.cloud-account-badge .account-name {
+    max-width: 9em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+@media screen and (max-width: 480px) {
+    .mnav-actions .account-name { max-width: 6em; }
+}
+@media screen and (max-width: 380px) {
+    .footer-song-meta { display: none !important; }
+    .footer-left { gap: 0 !important; }
+}
+@media screen and (max-width: 336px) {
+    .footer-cover-wrap { width: 28px !important; height: 28px !important; }
+}
+
+/* 音源切换入口避开播放队列和进度条。 */
+#sh-btn { bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* ==============================================================
  * Claude 官方美学：全网音乐搜索高质感暗黑弹窗 (彻底去除原生圆圈)
