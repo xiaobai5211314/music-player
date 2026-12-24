@@ -158,8 +158,7 @@ $(function(){
     
     // 点击加载更多
     $(".music-list").on("click",".list-loadmore", function() {
-        $(".list-loadmore").removeClass('list-loadmore');
-        $(".list-loadmore").html('加载中...');
+        $(this).removeClass('list-loadmore list-clickable').removeAttr('title').text('加载中...');
         ajaxSearch();
     });
     

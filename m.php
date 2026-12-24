@@ -386,7 +386,7 @@ header("Expires: 0");
 <script src="js/musicList.js"></script>
 
 <!-- 封装函数及ui交互模块 -->
-<script src="js/functions.v2.js?v=2.5.4"></script>
+<script src="js/functions.v2.js?v=2.5.5"></script>
 
 <!-- 播放器主体功能模块 (包含倍速持久化/时间进度条/红心收藏/快捷键) -->
 <script src="js/player.v2.js?v=2.5.4"></script>
