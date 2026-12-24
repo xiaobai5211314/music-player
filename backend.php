@@ -768,20 +768,26 @@ function search_kugou($kw, $page = 1, $count = 20)
 
 function search_all($kw, $page = 1, $count = 20)
 {
-    $subCount = max(4, (int)ceil($count / 3));
-    $resWy = search_netease($kw, $page, $subCount);
-    $resQq = search_qq($kw, $page, $subCount);
-    $resKg = search_kugou($kw, $page, $subCount);
+    $providers = ['search_netease', 'search_qq', 'search_kugou', 'search_kuwo'];
+    $providerCount = count($providers);
+    $baseCount = intdiv($count, $providerCount);
+    $extra = $count % $providerCount;
+    $results = [];
+    foreach ($providers as $index => $search) {
+        // 每个来源的分页大小固定，页间偏移与实际取出的数量一致。
+        $size = $baseCount + ($index < $extra ? 1 : 0);
+        $results[] = array_slice($search($kw, $page, $size), 0, $size);
+    }
 
     $combined = [];
-    $maxCount = max(count($resWy), count($resQq), count($resKg));
-    for ($i = 0; $i < $maxCount; $i++) {
-        if (isset($resWy[$i])) $combined[] = $resWy[$i];
-        if (isset($resQq[$i])) $combined[] = $resQq[$i];
-        if (isset($resKg[$i])) $combined[] = $resKg[$i];
-        if (count($combined) >= $count) break;
+    for ($i = 0; $i < $baseCount + ($extra > 0 ? 1 : 0); $i++) {
+        foreach ($results as $list) {
+            if (isset($list[$i])) {
+                $combined[] = $list[$i];
+            }
+        }
     }
-    return array_slice($combined, 0, $count);
+    return $combined;
 }
 
 /* ---------------------------------------------------------
