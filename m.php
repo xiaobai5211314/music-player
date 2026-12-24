@@ -75,7 +75,7 @@ header("Expires: 0");
     <link rel="stylesheet" href="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/layer.css" id="layuicss-skinlayercss">
 
     <!-- Anthropic Claude 沉静典雅设计系统与网易云功能扩展样式 -->
-    <link rel="stylesheet" type="text/css" href="css/claude-player.css?v=2.4.8">
+    <link rel="stylesheet" type="text/css" href="css/claude-player.css?v=2.4.9">
     <style>
     /* 移动端顶栏与沉浸式毛玻璃系统 */
     :root {
@@ -372,7 +372,7 @@ header("Expires: 0");
 <script src="https://guzhicdn.21212121.xyz/asite/assets/vendor/music/layer.js"></script>
 
 <!-- 播放器数据加载模块 -->
-<script src="js/ajax.v2.js?v=2.5.4"></script>
+<script src="js/ajax.v2.js?v=2.5.5"></script>
 
 <!-- 音源后端中心：切换 / 添加接口（链接或导入 .js 文件） -->
 <script src="js/vendor/aes-js.js?v=3.1.2"></script>

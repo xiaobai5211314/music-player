@@ -37,7 +37,12 @@ function ajaxSearch() {
     if (activeSearch) activeSearch.abort();
     if (page === 1) {
         if (rem.dislist === 0) $("#list-foot").remove();
-        var tmpLoading = layer.msg('搜索中', {icon: 16,shade: 0.01});
+        var tmpLoading = layer.msg('搜索中', {
+            skin: 'claude-search-loading',
+            time: 0,
+            shade: 0.01,
+            anim: -1
+        });
     }
 
     function searchError(xhr, status, error) {

@@ -8,6 +8,8 @@ const script = fs.readFileSync(path.join(__dirname, '../js/ajax.v2.js'), 'utf8')
 
 function player() {
     const messages = [];
+    const notices = [];
+    const closed = [];
     const rows = [];
     const rem = {
         loadPage: 1,
@@ -20,7 +22,13 @@ function player() {
         rem,
         musicList,
         mkPlayer: {method: 'POST', api: 'backend.php', loadcount: 20},
-        layer: {msg: message => messages.push(message), close() {}},
+        layer: {
+            msg(message, options) {
+                notices.push(options);
+                return messages.push(message);
+            },
+            close(id) { closed.push(id); }
+        },
         console: {error() {}},
         addItem: (_, name) => rows.push(name),
         addListbar: value => { rem.footer = value; },
@@ -49,12 +57,23 @@ function player() {
         return xhr;
     };
     vm.runInNewContext(script, context, {filename: 'ajax.v2.js'});
-    return {context, rem, rows, messages};
+    return {context, rem, rows, messages, notices, closed};
 }
 
 function song(id, source) {
     return {id, name: id, artist: ['测试歌手'], album: '测试专辑', source};
 }
+
+test('搜索提示跟随主题并在请求完成后关闭', () => {
+    const {context, notices, closed} = player();
+    context.ajaxSearch();
+    assert.equal(notices[0].skin, 'claude-search-loading');
+    assert.equal(notices[0].time, 0);
+    assert.deepEqual(closed, []);
+
+    context.request.fail('timeout');
+    assert.deepEqual(closed, [1]);
+});
 
 test('短页后继续分页，空页结束', () => {
     const {context, rem, rows} = player();
