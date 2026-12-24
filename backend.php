@@ -672,40 +672,6 @@ function search_kuwo($kw, $page = 1, $count = 20)
     return $out;
 }
 
-function search_qq($kw, $page = 1, $count = 20)
-{
-    $url = 'https://c.y.qq.com/soso/fcgi-bin/client_search_cp?w=' . rawurlencode($kw)
-         . '&format=json&p=' . $page . '&n=' . $count;
-    list($c, $b) = http_request($url, 'GET', [], null, 8);
-    if ($c !== 200 || empty($b)) return [];
-
-    $j = json_decode($b, true);
-    $list = isset($j['data']['song']['list']) && is_array($j['data']['song']['list']) ? $j['data']['song']['list'] : [];
-    $out = [];
-    foreach ($list as $row) {
-        $mid = isset($row['songmid']) ? (string)$row['songmid'] : '';
-        if ($mid === '') continue;
-        $sg = [];
-        foreach ((array) (isset($row['singer']) ? $row['singer'] : []) as $s) {
-            if (isset($s['name'])) $sg[] = clean_str($s['name']);
-        }
-        $albummid = isset($row['albummid']) ? (string)$row['albummid'] : '';
-        $out[] = [
-            'id'       => $mid,
-            'name'     => clean_str(isset($row['songname']) ? $row['songname'] : ''),
-            'artist'   => $sg,
-            'album'    => clean_str(isset($row['albumname']) ? $row['albumname'] : ''),
-            'source'   => 'qq',
-            'url_id'   => $mid,
-            'pic_id'   => $albummid !== ''
-                ? 'https://y.qq.com/music/photo_new/T002R300x300M000' . $albummid . '.jpg'
-                : null,
-            'lyric_id' => $mid,
-        ];
-    }
-    return $out;
-}
-
 function search_netease($kw, $page = 1, $count = 20)
 {
     $url = 'https://music.163.com/api/cloudsearch/pc?s=' . rawurlencode($kw)
@@ -768,7 +734,7 @@ function search_kugou($kw, $page = 1, $count = 20)
 
 function search_all($kw, $page = 1, $count = 20)
 {
-    $providers = ['search_netease', 'search_qq', 'search_kugou', 'search_kuwo'];
+    $providers = ['search_netease', 'search_kugou', 'search_kuwo'];
     $providerCount = count($providers);
     $baseCount = intdiv($count, $providerCount);
     $extra = $count % $providerCount;
@@ -1983,10 +1949,6 @@ switch ($type) {
 
         $res = [];
         switch ($source) {
-            case 'qq':
-                $res = search_qq($kw, $page, $count);
-                if (empty($res)) $res = search_kuwo($kw, $page, $count);
-                break;
             case 'netease':
                 $res = search_netease($kw, $page, $count);
                 if (empty($res)) $res = search_kuwo($kw, $page, $count);
@@ -1999,6 +1961,7 @@ switch ($type) {
                 $res = search_kuwo($kw, $page, $count);
                 if (empty($res)) $res = search_netease($kw, $page, $count);
                 break;
+            case 'qq': // 旧版本的 QQ 搜索请求继续使用聚合搜索。
             case 'all':
             default:
                 $res = search_all($kw, $page, $count);

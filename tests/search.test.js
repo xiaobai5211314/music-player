@@ -108,3 +108,22 @@ test('切换关键词时取消前一次搜索', () => {
     assert.deepEqual(messages, ['搜索中', '搜索中']);
     assert.deepEqual(rows, ['新结果']);
 });
+
+test('旧 QQ 搜索来源回到聚合，其他来源可继续选中', () => {
+    const frontend = fs.readFileSync(path.join(__dirname, '../js/functions.v2.js'), 'utf8');
+    let dialog;
+    const context = {
+        $() {},
+        rem: {},
+        layer: {open: config => { dialog = config.content; }}
+    };
+    vm.runInNewContext(frontend, context, {filename: 'functions.v2.js'});
+
+    for (const [source, selected] of [['qq', 'all'], ['tencent', 'all'], ['kuwo', 'kuwo']]) {
+        context.rem.source = source;
+        context.searchBox();
+        const radios = [...dialog.matchAll(/name="source" value="([^"]+)"([^>]*)>/g)];
+        assert.deepEqual(radios.map(radio => radio[1]), ['all', 'netease', 'kugou', 'kuwo']);
+        assert.deepEqual(radios.filter(radio => radio[2].includes('checked')).map(radio => radio[1]), [selected]);
+    }
+});

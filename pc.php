@@ -258,7 +258,7 @@ body{
 <script src="js/musicList.js"></script>
 
 <!-- 封装函数及ui交互模块 -->
-<script src="js/functions.v2.js?v=2.5.3"></script>
+<script src="js/functions.v2.js?v=2.5.4"></script>
 
 <!-- 播放器主体功能模块 -->
 <script src="js/player.v2.js?v=2.5.4"></script>

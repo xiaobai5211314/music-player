@@ -407,7 +407,7 @@ function musicInfo(list, index) {
 
 // 展现搜索弹窗
 function searchBox() {
-    var curSource = rem.source || 'all';
+    var curSource = ['netease', 'kugou', 'kuwo'].indexOf(rem.source) !== -1 ? rem.source : 'all';
     var tmpHtml = '<form onSubmit="return searchSubmit()" id="claude-search-form">' + 
     '    <div class="search-modal-header">' + 
     '        <div class="search-modal-header-left">' + 
@@ -427,7 +427,6 @@ function searchBox() {
     '       <div class="source-pill-group" id="music-source">' + 
     '           <label class="source-pill-btn' + (curSource === 'all' ? ' active' : '') + '"><input type="radio" name="source" value="all"' + (curSource === 'all' ? ' checked' : '') + '><span>✨ 聚合全网</span></label>' + 
     '           <label class="source-pill-btn' + (curSource === 'netease' ? ' active' : '') + '"><input type="radio" name="source" value="netease"' + (curSource === 'netease' ? ' checked' : '') + '><span>网易云</span></label>' + 
-    '           <label class="source-pill-btn' + (curSource === 'tencent' || curSource === 'qq' ? ' active' : '') + '"><input type="radio" name="source" value="tencent"' + (curSource === 'tencent' || curSource === 'qq' ? ' checked' : '') + '><span>QQ音乐</span></label>' + 
     '           <label class="source-pill-btn' + (curSource === 'kugou' ? ' active' : '') + '"><input type="radio" name="source" value="kugou"' + (curSource === 'kugou' ? ' checked' : '') + '><span>酷狗音乐</span></label>' + 
     '           <label class="source-pill-btn' + (curSource === 'kuwo' ? ' active' : '') + '"><input type="radio" name="source" value="kuwo"' + (curSource === 'kuwo' ? ' checked' : '') + '><span>酷我音乐</span></label>' + 
     '       </div>' + 
